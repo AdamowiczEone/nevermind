@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Для лопарочки 💕</title>
+    <style>
+        :root {
+            --bg-peach: #FEF3ED;
+            --bg-pink: #FEF0F5;
+            --peach: #FFD8C4;
+            --pink: #FFC8D6;
+            --rose: #FF9AA2;
+            --coral: #FF7B8A;
+            --text: #5D4E4E;
+            --highlight: #FF5E7A;
+            --shadow-sm: 0 4px 12px rgba(255, 150, 160, 0.18);
+            --shadow-lg: 0 8px 32px rgba(255, 140, 150, 0.25);
+            --card-bg: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #FEF3ED 0%, #FEF0F5 30%, #FFF5F2 60%, #FEF3ED 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::before {
+            top: -15%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            max-width: 600px;
+            max-height: 600px;
+            background: radial-gradient(circle, rgba(255, 200, 180, 0.35) 0%, transparent 70%);
+            animation: bgBlob1 18s ease-in-out infinite;
+        }
+        body::after {
+            bottom: -12%;
+            left: -8%;
+            width: 45vw;
+            height: 45vw;
+            max-width: 500px;
+            max-height: 500px;
+            background: radial-gradient(circle, rgba(255, 180, 200, 0.3) 0%, transparent 70%);
+            animation: bgBlob2 20s ease-in-out infinite;
+        }
+
+        @keyframes bgBlob1 {
+            0%,
+            100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(-30px, 25px) scale(1.08); }
+            50% { transform: translate(15px, -20px) scale(0.94); }
+            75% { transform: translate(25px, 15px) scale(1.05); }
+        }
+        @keyframes bgBlob2 {
+            0%,
+            100% { transform: translate(0, 0) scale(1); }
+            30% { transform: translate(20px, -30px) scale(1.1); }
+            60% { transform: translate(-25px, 20px) scale(0.92); }
+            85% { transform: translate(-10px, -15px) scale(1.04); }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 92vw;
+            max-width: 640px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            background: var(--card-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 34px;
+            box-shadow: var(--shadow-lg);
+            border: 1.5px solid rgba(255, 210, 200, 0.55);
+            transition: padding 0.35s ease, min-height 0.35s ease;
+            margin: 16px;
+        }
+
+        .message-area {
+            position: relative;
+            text-align: center;
+            width: 100%;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.45s ease;
+        }
+
+        .message-text {
+            font-size: clamp(1.3rem, 3.2vw, 1.9rem);
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.5;
+            letter-spacing: -0.01em;
+            transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 2;
+            text-wrap: balance;
+            word-break: break-word;
+            margin-bottom: 8px;
+        }
+
+        .food-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        .food-btn {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 180, 170, 0.7);
+            border-radius: 50px;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #5D4E4E;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(255, 140, 150, 0.15);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .food-btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 8px 22px rgba(255, 130, 150, 0.35);
+            border-color: var(--coral);
+        }
+        .food-btn:active {
+            transform: scale(0.94);
+        }
+        .food-btn .emoji {
+            font-size: 1.4rem;
+        }
+
+        .nickname-trigger {
+            position: relative;
+            color: var(--highlight);
+            cursor: pointer;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 12px rgba(255, 94, 122, 0.3);
+            z-index: 10;
+            padding: 2px 6px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+        .nickname-trigger::after {
+            content: ' ▾';
+            font-size: 0.6em;
+            opacity: 0.7;
+        }
+        .nickname-trigger:hover {
+            transform: scale(1.05);
+            text-shadow: 0 4px 20px rgba(255, 94, 122, 0.5);
+            color: #FF3D60;
+        }
+
+        .nickname-dropdown {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(6px);
+            background: rgba(255, 249, 247, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 22px;
+            padding: 14px 12px;
+            box-shadow: 0 14px 36px rgba(255, 140, 150, 0.35), 0 0 0 1.5px rgba(255, 180, 170, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 200;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            min-width: 250px;
+            max-width: 92vw;
+        }
+        .nickname-trigger:hover .nickname-dropdown,
+        .nickname-dropdown.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nickname-pill {
+            padding: 10px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #5D3A3A;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: #FFE4D6;
+        }
+        .nickname-pill:nth-child(odd) { background: #FFDEE9; }
+        .nickname-pill:nth-child(3n) { background: #FFE8F0; }
+        .nickname-pill:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 8px 20px rgba(255, 130, 140, 0.4);
+        }
+
+        .arrow-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 154, 162, 0.6);
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            cursor: pointer;
+            font-size: 1.7rem;
+            color: var(--rose);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 18px rgba(255, 154, 162, 0.3);
+            margin-top: 20px;
+            position: relative;
+            z-index: 5;
+            animation: gentlePulse 3s ease-in-out infinite;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            outline: none;
+        }
+        .arrow-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 130, 150, 0.5);
+        }
+        .arrow-btn:active { transform: scale(0.88); }
+
+        @keyframes gentlePulse {
+            0%,
+            100% { box-shadow: 0 4px 18px rgba(255, 154, 162, 0.3); }
+            50% { box-shadow: 0 6px 28px rgba(255, 154, 162, 0.55); }
+        }
+
+        .bg-emojis-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            transition: opacity 0.8s;
+            pointer-events: auto;
+            cursor: default;
+        }
+        .bg-emoji.visible {
+            opacity: 0.55;
+            animation: floatAround var(--duration, 14s) ease-in-out var(--delay, 0s) infinite;
+        }
+        .bg-emoji.visible:hover {
+            opacity: 0.9;
+            animation: spazHover 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+        }
+
+        @keyframes floatAround {
+            0%,
+            100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            15% { transform: translate(var(--dx1, 20px), var(--dy1, -30px)) rotate(var(--r1, 12deg)) scale(1.08); }
+            35% { transform: translate(var(--dx2, -28px), var(--dy2, -12px)) rotate(var(--r2, -18deg)) scale(0.94); }
+            55% { transform: translate(var(--dx3, 22px), var(--dy3, 28px)) rotate(var(--r3, 20deg)) scale(1.05); }
+            75% { transform: translate(var(--dx4, -24px), var(--dy4, 14px)) rotate(var(--r4, -10deg)) scale(0.97); }
+            90% { transform: translate(var(--dx5, 18px), var(--dy5, -22px)) rotate(var(--r5, 6deg)) scale(1.03); }
+        }
+
+        @keyframes spazHover {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.45) rotate(22deg); }
+            50% { transform: scale(0.7) rotate(-18deg) skewX(7deg); }
+            65% { transform: scale(1.35) rotate(14deg); }
+            80% { transform: scale(0.85) rotate(-8deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .floating-heart {
+            position: absolute;
+            font-size: 1.8rem;
+            animation: heartRise var(--hdur, 6s) ease-in var(--hdelay, 0s) forwards;
+            opacity: 0;
+        }
+        @keyframes heartRise {
+            0% { opacity: 0; transform: translateY(0) scale(0.3) rotate(0deg); }
+            15% { opacity: 0.85; transform: translateY(-25px) scale(1.3) rotate(var(--hrot, 15deg)); }
+            45% { opacity: 0.6; transform: translateY(-100px) scale(1) rotate(calc(var(--hrot, 15deg) * -1)); }
+            100% { opacity: 0; transform: translateY(-380px) scale(0.4) rotate(var(--hrot, 15deg)); }
+        }
+
+        .inline-emoji {
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: default;
+        }
+        .inline-emoji:hover {
+            animation: emojiPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes emojiPop {
+            0% { transform: scale(1) rotate(0); }
+            25% { transform: scale(1.5) rotate(20deg); }
+            50% { transform: scale(0.7) rotate(-16deg) skewY(8deg); }
+            70% { transform: scale(1.3) rotate(9deg); }
+            85% { transform: scale(0.9) rotate(-4deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+        .fade-out {
+            animation: fadeOutDown 0.35s ease-in forwards;
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(16px); filter: blur(4px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        @keyframes fadeOutDown {
+            0% { opacity: 1; transform: translateY(0); filter: blur(0); }
+            100% { opacity: 0; transform: translateY(10px); filter: blur(2px); }
+        }
+
+        .footer-signature {
+            position: fixed;
+            bottom: 12px;
+            right: 16px;
+            font-size: 0.75rem;
+            color: #C9A9B0;
+            opacity: 0.7;
+            z-index: 10;
+            pointer-events: none;
+            text-shadow: 0 1px 4px rgba(255, 200, 200, 0.5);
+            letter-spacing: 0.03em;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .restart-hint {
+            font-size: 0.85rem;
+            color: #BFA0A0;
+            margin-top: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.55;
+        }
+        .restart-hint:hover { opacity: 1; color: var(--rose); }
+
+        @media (max-width: 480px) {
+            .food-btn { padding: 10px 14px; font-size: 0.85rem; }
+            .footer-signature { bottom: 8px; right: 10px; font-size: 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-emojis-container" id="bgEmojisContainer"></div>
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="main-container" id="mainContainer">
+        <div class="message-area" id="messageArea">
+            <span class="message-text fade-in" id="messageText"></span>
+            <div class="food-options" id="foodOptions" style="display: none;"></div>
+        </div>
+        <button class="arrow-btn" id="arrowBtn" aria-label="Дальше">↓</button>
+        <div class="restart-hint" id="restartHint" style="display:none;">🔄 начать заново</div>
+    </div>
+    <div class="footer-signature">made by mishka programmer 🐻</div>
+
+    <script>
+        (function() {
+            const messageText = document.getElementById('messageText');
+            const foodOptionsContainer = document.getElementById('foodOptions');
+            const arrowBtn = document.getElementById('arrowBtn');
+            const bgEmojisContainer = document.getElementById('bgEmojisContainer');
+            const heartsContainer = document.getElementById('heartsContainer');
+            const restartHint = document.getElementById('restartHint');
+
+            let currentStep = 0;
+            let isTransitioning = false;
+            const totalSteps = 6;
+
+            const foodList = [
+                { name: 'сусики', emoji: '🍣' },
+                { name: 'шаверма', emoji: '🥙' },
+                { name: 'панини-тоскана', emoji: '🥪' },
+                { name: 'вок/кукси/покэ', emoji: '🥡' }
+            ];
+
+            const steps = [
+                {
+                    html: 'Привет моя <span class="nickname-trigger" id="nicknameTrigger">лопарочка<span class="nickname-dropdown" id="nicknameDropdown"><span class="nickname-pill">малышарка</span><span class="nickname-pill">викуша</span><span class="nickname-pill">котенок</span><span class="nickname-pill">зайка</span><span class="nickname-pill">малышка</span><span class="nickname-pill">малышня</span><span class="nickname-pill">пушистик</span><span class="nickname-pill">жена</span><span class="nickname-pill">кошко-жена</span><span class="nickname-pill">бусинка</span><span class="nickname-pill">снежинка</span></span></span> <span class="inline-emoji">👋</span>',
+                    bg: ['💖', '🌸', '🎀', '🩷', '🐰', '🍰', '🧸', '☁️', '💕', '🫧', '💗', '🐣'],
+                    hasDropdown: true,
+                    showFood: false,
+                    hearts: false
+                },
+                {
+                    html: 'ты у меня самая умная и милая детка <span class="inline-emoji">🐰</span><span class="inline-emoji">🤓</span><span class="inline-emoji">📚</span>',
+                    bg: ['🐰', '🤓', '📋', '📝', '📚', '🎓', '📖', '✏️'],
+                    hasDropdown: false,
+                    showFood: false,
+                    hearts: false
+                },
+                {
+                    html: 'ты обязательно сдашь аттестацию, как всегда это делаешь <span class="inline-emoji">✨</span><span class="inline-emoji">💪</span><span class="inline-emoji">🌟</span>',
+                    bg: ['✨', '💪', '🌟', '🎯', '🏆', '📈'],
+                    hasDropdown: false,
+                    showFood: false,
+                    hearts: false
+                },
+                {
+                    html: '... а после пойдешь няшиться и нежиться с масиком!!! <span class="inline-emoji">🥰</span><span class="inline-emoji">🫂</span><span class="inline-emoji">💕</span>',
+                    bg: ['🥰', '🫂', '💕', '🐻‍❄️', '🛁', '🧸', '💤', '🫧'],
+                    hasDropdown: false,
+                    showFood: false,
+                    hearts: false
+                },
+                {
+                    html: 'а ты уже хочешь кушать? 😋',
+                    bg: ['🍣', '🥙', '🥪', '🥡', '🥗', '🍜', '🍙', '🍱'],
+                    hasDropdown: false,
+                    showFood: true,
+                    hearts: false
+                },
+                {
+                    html: 'люблю тебя ! <span class="inline-emoji">💖</span><span class="inline-emoji">💗</span><span class="inline-emoji">💝</span>',
+                    bg: ['💖', '💗', '💝', '💘', '💕', '💞', '💓', '🩷'],
+                    hasDropdown: false,
+                    showFood: false,
+                    hearts: true
+                }
+            ];
+
+            // Функции для фоновых эмодзи
+            function clearBgEmojis() {
+                bgEmojisContainer.innerHTML = '';
+            }
+
+            function spawnBgEmojis(emojiSet) {
+                clearBgEmojis();
+                const count = Math.min(emojiSet.length, 22);
+                for (let i = 0; i < count; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'bg-emoji';
+                    span.textContent = emojiSet[i % emojiSet.length];
+                    span.style.left = (Math.random() * 88 + 6) + '%';
+                    span.style.top = (Math.random() * 88 + 6) + '%';
+                    span.style.fontSize = (1.3 + Math.random() * 2.2) + 'rem';
+                    span.style.setProperty('--duration', (10 + Math.random() * 14) + 's');
+                    span.style.setProperty('--delay', (Math.random() * 7) + 's');
+                    span.style.setProperty('--dx1', (Math.random() * 40 - 20) + 'px');
+                    span.style.setProperty('--dy1', (Math.random() * 40 - 20) + 'px');
+                    span.style.setProperty('--r1', (Math.random() * 30 - 15) + 'deg');
+                    bgEmojisContainer.appendChild(span);
+                    requestAnimationFrame(() => {
+                        span.classList.add('visible');
+                    });
+                }
+            }
+
+            function clearHearts() {
+                heartsContainer.innerHTML = '';
+            }
+
+            function spawnHearts() {
+                clearHearts();
+                const hearts = ['💖', '💗', '💝', '💕', '💘', '🩷', '💓', '💞'];
+                for (let i = 0; i < 18; i++) {
+                    const heart = document.createElement('span');
+                    heart.className = 'floating-heart';
+                    heart.textContent = hearts[i % hearts.length];
+                    heart.style.left = (Math.random() * 90 + 5) + '%';
+                    heart.style.bottom = (Math.random() * 15) + '%';
+                    heart.style.fontSize = (1.2 + Math.random() * 2.6) + 'rem';
+                    heart.style.setProperty('--hdur', (5 + Math.random() * 6) + 's');
+                    heart.style.setProperty('--hdelay', (Math.random() * 2) + 's');
+                    heart.style.setProperty('--hrot', (Math.random() * 40 - 20) + 'deg');
+                    heartsContainer.appendChild(heart);
+                    setTimeout(() => heart.remove(), 8000);
+                }
+            }
+
+            function renderFoodButtons() {
+                foodOptionsContainer.innerHTML = '';
+                foodList.forEach(food => {
+                    const btn = document.createElement('button');
+                    btn.className = 'food-btn';
+                    btn.innerHTML = `<span class="emoji">${food.emoji}</span> ${food.name}`;
+                    btn.addEventListener('click', () => sendFoodChoice(food.name));
+                    foodOptionsContainer.appendChild(btn);
+                });
+            }
+
+            async function sendFoodChoice(foodName) {
+                try {
+                    const resp = await fetch('/send_message', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ food: foodName })
+                    });
+                    if (resp.ok) alert('✅ Сообщение отправлено!');
+                    else {
+                        const err = await resp.json();
+                        alert('❌ Ошибка: ' + (err.detail || 'сервер не ответил'));
+                    }
+                } catch (e) {
+                    alert('🚫 Сервер недоступен. Проверь, запущен ли бэкенд.');
+                }
+            }
+
+            function setupDropdown(trigger, dropdown) {
+                // Мобильные: клик открывает
+                trigger.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768) {
+                        e.stopPropagation();
+                        dropdown.classList.toggle('show');
+                    }
+                });
+                document.addEventListener('click', (e) => {
+                    if (!trigger.contains(e.target) && !dropdown.contains(e.target)) {
+                        dropdown.classList.remove('show');
+                    }
+                });
+                // Десктоп: ховер
+                trigger.addEventListener('mouseenter', () => {
+                    if (window.innerWidth > 768) dropdown.classList.add('show');
+                });
+                trigger.addEventListener('mouseleave', () => {
+                    if (window.innerWidth > 768) dropdown.classList.remove('show');
+                });
+                dropdown.addEventListener('mouseleave', () => {
+                    if (window.innerWidth > 768) dropdown.classList.remove('show');
+                });
+                // Выбор имени
+                dropdown.querySelectorAll('.nickname-pill').forEach(pill => {
+                    pill.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const textNode = trigger.firstChild;
+                        if (textNode && textNode.nodeType === 3) {
+                            textNode.textContent = pill.textContent.trim();
+                        }
+                        dropdown.classList.remove('show');
+                    });
+                });
+            }
+
+            function applyStep(stepIndex) {
+                const step = steps[stepIndex];
+                messageText.innerHTML = step.html;
+                foodOptionsContainer.style.display = step.showFood ? 'flex' : 'none';
+                if (step.showFood) renderFoodButtons();
+                if (step.hasDropdown) {
+                    const trigger = document.getElementById('nicknameTrigger');
+                    const dropdown = document.getElementById('nicknameDropdown');
+                    if (trigger && dropdown) setupDropdown(trigger, dropdown);
+                }
+                clearBgEmojis();
+                if (step.bg) spawnBgEmojis(step.bg);
+                if (step.hearts) {
+                    spawnHearts();
+                    setTimeout(spawnHearts, 3500);
+                } else {
+                    clearHearts();
+                }
+            }
+
+            function goToStep(idx) {
+                if (isTransitioning || idx === currentStep) return;
+                isTransitioning = true;
+                arrowBtn.classList.add('disabled');
+                messageText.classList.add('fade-out');
+                setTimeout(() => {
+                    applyStep(idx);
+                    messageText.classList.remove('fade-out');
+                    messageText.classList.add('fade-in');
+                    currentStep = idx;
+                    isTransitioning = false;
+                    arrowBtn.classList.remove('disabled');
+                    if (idx === totalSteps - 1) {
+                        arrowBtn.textContent = '💝';
+                        restartHint.style.display = 'block';
+                    } else {
+                        arrowBtn.textContent = '↓';
+                        restartHint.style.display = 'none';
+                    }
+                }, 380);
+            }
+
+            arrowBtn.addEventListener('click', () => {
+                if (isTransitioning) return;
+                goToStep((currentStep + 1) % totalSteps);
+            });
+            restartHint.addEventListener('click', () => goToStep(0));
+
+            // Старт
+            applyStep(0);
+            messageText.classList.add('fade-in');
+        })();
+    </script>
+</body>
+</html>
