@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import logging
 
@@ -7,6 +8,7 @@ logger = logging.getLogger("love_app")
 
 app = FastAPI()
 
+# Эндпоинт для выбора еды
 class FoodChoice(BaseModel):
     food: str
 
@@ -16,3 +18,6 @@ async def send_message(choice: FoodChoice):
     logger.info(message)
     print(message)
     return {"status": "ok", "message": message}
+
+# Раздача статики (index.html) – монтируется после API, чтобы не перехватывать /send_message
+app.mount("/", StaticFiles(directory="static", html=True), name="static")
